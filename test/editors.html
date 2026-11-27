@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<title>FirefoxAutoDict test fields</title>
+<h1>FirefoxAutoDict test fields</h1>
+<p>English sample: The children walked through the forest and listened to the birds singing in the trees.</p>
+<p>Dutch sample: De kinderen liepen door het bos en luisterden naar de vogels die in de bomen zongen.</p>
+<p><label>Text input <input id="text" spellcheck="true"></label></p>
+<p><label>Textarea <textarea id="textarea"></textarea></label></p>
+<p><label>Explicit English <textarea id="explicit" lang="en-GB"></textarea></label></p>
+<p spellcheck="false"><label>Spell-checking disabled <textarea id="disabled"></textarea></label></p>
+<p><label>Password <input id="password" type="password" spellcheck="true"></label></p>
+<section id="rich" contenteditable="true" aria-label="Rich-text editor">
+    <p><strong>Rich-text editor.</strong> Replace this text, then leave and refocus the editor.</p>
+</section>
+<p id="plain" contenteditable="plaintext-only" aria-label="Plain-text editor">Plain-text editor.</p>
+<button id="append" type="button">Add a textarea</button>
+<script>
+    document.querySelector("#append").addEventListener("click", () => {
+        const field = document.createElement("textarea");
+        field.setAttribute("aria-label", "Dynamically added textarea");
+        document.body.append(field);
+        field.focus();
+    });
+</script>
+</html>

@@ -1,9 +1,21 @@
 {
-  "manifest_version": 2,
+  "manifest_version": 3,
   "name": "Automatic Spell Checking Language Selection",
   "description": "Automatically changes the dictionary used for spell checking based on the language of text in input fields.",
-  "homepage_url": "https://github.com/kimsey0/FirefoxAutoDict",
-  "version": "1.0",
+  "homepage_url": "https://github.com/andreasvc/FirefoxAutoDict",
+  "version": "1.1.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "firefoxautodict@andreasvc.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
   "icons": {
     "48": "icons/icon.png",
     "96": "icons/icon@2x.png"
@@ -12,7 +24,7 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["lodash.throttle.js", "./autodict.js"]
+      "js": ["autodict.js"]
     }
   ]
 }
